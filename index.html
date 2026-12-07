@@ -19,35 +19,27 @@
         #printLabelArea { display: none; } /* Hidden on screen */
         
         @media print {
-            /* 1. Completely remove the main UI from the print flow */
             .container { display: none !important; }
-            
-            /* 2. Strip away any default browser margins */
             body, html { margin: 0; padding: 0; background: white; }
             
-            /* 3. Show and format ONLY the label area */
             #printLabelArea {
                 display: flex !important;
                 position: absolute;
                 left: 0;
                 top: 0;
-                width: 100mm;
-                height: 20mm;
                 margin: 0;
                 padding: 2mm;
                 box-sizing: border-box;
                 align-items: center;
                 justify-content: center;
                 text-align: center;
-                font-size: 20pt; /* Adjust font size as needed */
                 font-family: Arial, sans-serif;
                 font-weight: bold;
+                /* Dimensions and font-size are now injected by JavaScript */
             }
-            
-            /* 4. Tell the browser the physical page size */
-            @page { size: 100mm 20mm; margin: 0; }
         }
     </style>
+	<style id="dynamicPrintStyle"></style>
 </head>
 <body>
 <div id="printLabelArea"></div>
@@ -90,6 +82,15 @@
     <div id="settingsModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
         <div style="background: white; padding: 25px; border-radius: 8px; width: 500px; max-width: 90%; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
             <h3 style="margin-top: 0; margin-bottom: 15px;">Anpassade Snabbkommandon</h3>
+			
+			<!-- Print Size Setting -->
+            <div style="margin-bottom: 20px; padding: 12px; background: #f9f9f9; border: 1px solid #eee; border-radius: 6px;">
+                <strong style="font-size: 14px; color: #333; display: block; margin-bottom: 5px;">Utskriftsformat</strong>
+                <select id="labelSizeSelect" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px;">
+                    <option value="large">Standard (102 x 25 mm)</option>
+                    <option value="small">Kompakt (60 x 20 mm)</option>
+                </select>
+            </div>
             
             <!-- Dedicated Clear All Hotkey -->
             <div style="margin-bottom: 20px; padding: 12px; background: #f9f9f9; border: 1px solid #eee; border-radius: 6px;">
@@ -723,6 +724,36 @@
                 countEl.innerText = '?';
                 console.error('Nätverksfel vid räkning:', err);
             });
+    });
+	
+	// ---------------------------------------------------------
+    // DYNAMIC PRINT SIZING
+    // ---------------------------------------------------------
+    const labelSizeSelect = document.getElementById('labelSizeSelect');
+    const dynamicPrintStyle = document.getElementById('dynamicPrintStyle');
+
+    // Define the exact CSS for each format
+    const printFormats = {
+        large: `
+            @page { size: 102mm 25mm; margin: 0; }
+            #printLabelArea { width: 102mm; height: 25mm; font-size: 20pt; }
+        `,
+        small: `
+            @page { size: 60mm 20mm; margin: 0; }
+            #printLabelArea { width: 60mm; height: 20mm; font-size: 13pt; }
+        `
+    };
+
+    // Load saved preference or default to large
+    let currentLabelSize = localStorage.getItem('brevLabelSize') || 'large';
+    labelSizeSelect.value = currentLabelSize;
+    dynamicPrintStyle.innerHTML = printFormats[currentLabelSize];
+
+    // Update dynamically when changed in settings
+    labelSizeSelect.addEventListener('change', function() {
+        currentLabelSize = this.value;
+        localStorage.setItem('brevLabelSize', currentLabelSize);
+        dynamicPrintStyle.innerHTML = printFormats[currentLabelSize];
     });
     
 </script>
