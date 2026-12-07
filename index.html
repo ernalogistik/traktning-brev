@@ -80,40 +80,44 @@
 
     <!-- Settings Modal (Hidden by default) -->
     <div id="settingsModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; justify-content: center; align-items: center;">
-        <div style="background: white; padding: 25px; border-radius: 8px; width: 500px; max-width: 90%; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+        <div style="background: white; padding: 25px; border-radius: 8px; width: 500px; max-width: 90%; max-height: 85vh; display: flex; flex-direction: column; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
             <h3 style="margin-top: 0; margin-bottom: 15px;">Anpassade Snabbkommandon</h3>
-			
-			<!-- Print Size Setting -->
-            <div style="margin-bottom: 20px; padding: 12px; background: #f9f9f9; border: 1px solid #eee; border-radius: 6px;">
-                <strong style="font-size: 14px; color: #333; display: block; margin-bottom: 5px;">Utskriftsformat</strong>
-                <select id="labelSizeSelect" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px;">
-                    <option value="large">Standard (102 x 25 mm)</option>
-                    <option value="small">Kompakt (60 x 20 mm)</option>
-                </select>
-            </div>
             
-            <!-- Dedicated Clear All Hotkey -->
-            <div style="margin-bottom: 20px; padding: 12px; background: #f9f9f9; border: 1px solid #eee; border-radius: 6px;">
-                <strong style="font-size: 14px; color: #333; display: block; margin-bottom: 5px;">Rensa alla fält & hoppa till Postort</strong>
-                <div style="display: flex; align-items: center; gap: 10px;">
-                    <input type="text" id="clearHotkeyInput" placeholder="Klicka och tryck tangent..." readonly
-                        style="width: 200px; padding: 8px; cursor: pointer; background: white; border: 1px solid #ccc; border-radius: 4px;">
-                    <button id="removeClearHotkeyBtn" style="background: none; border: none; color: #d9534f; cursor: pointer; font-size: 12px; text-decoration: underline;">Rensa bindning</button>
+            <!-- Scrollable Content Area -->
+            <div id="settingsScrollArea" style="overflow-y: auto; flex: 1; padding-right: 5px; margin-bottom: 15px;">
+                <!-- Print Size Setting -->
+                <div style="margin-bottom: 20px; padding: 12px; background: #f9f9f9; border: 1px solid #eee; border-radius: 6px;">
+                    <strong style="font-size: 14px; color: #333; display: block; margin-bottom: 5px;">Utskriftsformat</strong>
+                    <select id="labelSizeSelect" style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px;">
+                        <option value="large">Standard (102 x 25 mm)</option>
+                        <option value="small">Kompakt (60 x 20 mm)</option>
+                    </select>
                 </div>
-            </div>
+                
+                <!-- Dedicated Clear All Hotkey -->
+                <div style="margin-bottom: 20px; padding: 12px; background: #f9f9f9; border: 1px solid #eee; border-radius: 6px;">
+                    <strong style="font-size: 14px; color: #333; display: block; margin-bottom: 5px;">Rensa alla fält & hoppa till Postort</strong>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <input type="text" id="clearHotkeyInput" placeholder="Klicka och tryck tangent..." readonly
+                            style="width: 200px; padding: 8px; cursor: pointer; background: white; border: 1px solid #ccc; border-radius: 4px;">
+                        <button id="removeClearHotkeyBtn" style="background: none; border: none; color: #d9534f; cursor: pointer; font-size: 12px; text-decoration: underline;">Rensa bindning</button>
+                    </div>
+                </div>
 
-            <p style="font-size: 13px; color: #666; margin-bottom: 10px;"><b>Stadsspecifika makron:</b> Rensa fält, fyll i vald stad och hoppa direkt till "Gata".</p>
+                <p style="font-size: 13px; color: #666; margin-bottom: 10px;"><b>Stadsspecifika makron:</b> Rensa fält, fyll i vald stad och hoppa direkt till "Gata".</p>
+                
+                <table style="width: 100%; margin-bottom: 5px; background: transparent;">
+                    <thead>
+                        <tr><th style="padding: 5px; text-align: left;">Tangent</th><th style="padding: 5px; text-align: left;">Postort</th><th style="width: 30px;"></th></tr>
+                    </thead>
+                    <tbody id="hotkeyTableBody">
+                        <!-- JavaScript will generate rows here -->
+                    </tbody>
+                </table>
+            </div>
             
-            <table style="width: 100%; margin-bottom: 15px; background: transparent;">
-                <thead>
-                    <tr><th style="padding: 5px; text-align: left;">Tangent</th><th style="padding: 5px; text-align: left;">Postort</th><th style="width: 30px;"></th></tr>
-                </thead>
-                <tbody id="hotkeyTableBody">
-                    <!-- JavaScript will generate rows here -->
-                </tbody>
-            </table>
-            
-            <div style="display: flex; justify-content: space-between; align-items: center;">
+            <!-- Pinned Footer Buttons -->
+            <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid #eee;">
                 <button id="addHotkeyBtn" style="padding: 6px 12px; cursor: pointer; background: #eee; border: 1px solid #ccc; border-radius: 4px;">+ Lägg till genväg</button>
                 <button id="closeSettingsBtn" style="padding: 8px 16px; background: #0275d8; color: white; border: none; border-radius: 4px; cursor: pointer;">Spara & Stäng</button>
             </div>
